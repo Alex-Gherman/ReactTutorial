@@ -1,0 +1,27 @@
+{
+  // Extends the configuration from these preset configurations
+  "extends": [
+    "plugin:storybook/recommended",
+    "next",
+    "next/core-web-vitals",
+    "eslint:recommended"
+  ],
+  // Defines global variables that are predefined
+  "globals": {
+    "React": "readonly"
+  },
+  "overrides": [
+    {
+      "files": ["*.stories.@(ts|tsx|js|jsx|mjs|cjs)"],
+      "rules": {
+        // exaple of overriding a rule for a specific file
+        "storybook/hierarchy-separator": "error"
+      }
+    }
+  ],
+  // Specifies ESLint rules
+  "rules": {
+    // Warns about unused variables, ignoring arguments starting with underscore
+    "no-unused-vars": [1, { "args": "after-used", "argsIgnorePattern": "^_" }]
+  }
+}
